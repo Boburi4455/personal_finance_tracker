@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="container">
+    <h1>Dashboard</h1>
+    <p>Total Income: {{ total_income }}</p>
+    <p>Total Expenses: {{ total_expenses }}</p>
+    <p>Average Expense: {{ average_expense }}</p>
+
+    <canvas id="expenseChart" width="400" height="400"></canvas>
+
+    <h2>All Transactions</h2>
+    <table>
+        <tr><th>Amount</th><th>Category</th><th>Type</th><th>Date</th></tr>
+        {% for t in transactions %}
+        <tr>
+            <td>{{ t.amount }}</td>
+            <td>{{ t.category }}</td>
+            <td>{{ t.type }}</td>
+            <td>{{ t.date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/add" class="btn">Add Transaction</a>
+    <a href="/" class="btn">Home</a>
+</div>
+
+<script src="/static/js/charts.js"></script>
+<script>
+const categories = {{ categories | tojson }};
+const ctx = document.getElementById('expenseChart').getContext('2d');
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: Object.keys(categories),
+        datasets: [{
+            data: Object.values(categories),
+            backgroundColor: ['#FF6384','#36A2EB','#FFCE56','#4BC0C0','#9966FF','#FF9F40']
+        }]
+    }
+});
+</script>
+</body>
+</html>
